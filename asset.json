@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "laptop",
+  "title": "Laptop",
+  "description": "One adjustable laptop computer for Blender, thick and square like those of about 2005.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/laptop",
+  "tags": [
+    "2000s",
+    "computer",
+    "electronics",
+    "keyboard",
+    "laptop",
+    "modern",
+    "office",
+    "screen"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
