@@ -1,25 +1,47 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "laptop",
   "title": "Laptop",
   "description": "One adjustable laptop computer for Blender, thick and square like those of about 2005.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/laptop",
-  "tags": [
-    "2000s",
-    "computer",
-    "electronics",
-    "keyboard",
-    "laptop",
-    "modern",
-    "office",
-    "screen"
-  ],
+  "tags": ["2000s", "computer", "electronics", "keyboard", "laptop", "modern", "office", "screen"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "laptop", "name": "Laptop", "offer": {"kind": "node_group", "name": "Laptop"}, "settings": {"Seed": 1}},
+    {"id": "laptop-shut", "name": "Laptop shut", "offer": {"kind": "node_group", "name": "Laptop"}, "settings": {"Seed": 2, "Open": 0.0}}
+  ],
+  "movement": [{"offer": {"kind": "node_group", "name": "Laptop"}, "setting": "Open", "kind": "turn", "about": "The screen"}],
+  "interface": {
+    "offers": [
+      {
+        "name": "Laptop",
+        "kind": "node_group",
+        "file": "Laptop.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.334, "min": 0.22, "max": 0.45},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.272, "min": 0.18, "max": 0.36},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.03, "min": 0.015, "max": 0.05, "description": "Without the lid"},
+          {"name": "Open", "type": "number", "unit": "rad", "default": 1.88, "min": 0.0, "max": 2.6},
+          {"name": "Lid thickness", "type": "number", "unit": "m", "default": 0.012, "min": 0.006, "max": 0.02},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Case", "Deck", "Keys", "Screen", "Lid", "Metal"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Laptop", "kind": "object", "file": "Laptop.blend"}
+    ]
   }
 }
